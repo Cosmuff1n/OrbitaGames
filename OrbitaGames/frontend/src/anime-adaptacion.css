@@ -80,3 +80,39 @@ footer a {
   object-fit: contain;
   flex-shrink: 0;
 }
+
+.cr-navbar {
+  color: var(--cr-orange);
+  padding: 0.4rem 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.31);
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+}
+
+.logo {
+  font-size: 2rem;
+  margin-right: 0.7rem;
+}
+
+.navbar-brand,
+.nav-link,
+.navbar-toggler {
+  color: var(--cr-orange) !important;
+  
+}
+
+.nav-link:hover,
+.navbar-toggler:hover {
+  color: #fe9745 !important;
+}
+
+.dropdown-item {
+  color: #f47521;
+  font-weight: 600;
+  background: #222 !important;
+}
+
+.dropdown-menu {
+  border: 1.4px solid #f47521;
+}

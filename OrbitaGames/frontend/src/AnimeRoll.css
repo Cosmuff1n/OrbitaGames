@@ -14,39 +14,6 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Nombre de la tienda */
-.cr-navbar .navbar-brand {
-  font-family: 'Bangers', cursive;
-  font-size: 50px;
-
-}
-
-.logo {
-  font-size: 2rem;
-  margin-right: 0.7rem;
-}
-
-/* Menú de navegación */
-.cr-navbar .nav-link,
-.cr-navbar .btn {
-  font-family: "Trebuchet MS", sans-serif;
-  font-size: 20px;
-}
-
-.nav-link:hover,
-.navbar-toggler:hover {
-  color: #fe9745 !important;
-}
-
-.dropdown-item {
-  color: #f47521;
-  font-weight: 600;
-  background: #222 !important;
-}
-
-.dropdown-menu {
-  border: 1.4px solid #f47521;
-}
 
 .hero-banner {
   aspect-ratio: 21/7;
