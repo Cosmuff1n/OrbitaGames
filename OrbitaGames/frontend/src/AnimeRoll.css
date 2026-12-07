@@ -14,14 +14,11 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.cr-navbar {
-  background: var(--cr-black);
-  color: var(--cr-orange);
-  padding: 0.4rem 0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.31);
-  position: sticky;
-  top: 0;
-  z-index: 1100;
+/* Nombre de la tienda */
+.cr-navbar .navbar-brand {
+  font-family: 'Bangers', cursive;
+  font-size: 50px;
+
 }
 
 .logo {
@@ -29,10 +26,11 @@ body {
   margin-right: 0.7rem;
 }
 
-.navbar-brand,
-.nav-link,
-.navbar-toggler {
-  color: var(--cr-orange) !important;
+/* Menú de navegación */
+.cr-navbar .nav-link,
+.cr-navbar .btn {
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 20px;
 }
 
 .nav-link:hover,
@@ -225,6 +223,7 @@ body {
 
 /* Responsive adjustments */
 @media (max-width: 700px) {
+
   .anime-card,
   .anime-card img {
     width: 135px;
