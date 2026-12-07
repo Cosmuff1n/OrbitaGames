@@ -1,7 +1,10 @@
-/* Ajustes mínimos para conectar Anime-Roll con productos sin imágenes externas. */
 body {
-  background: var(--cr-black);
-  color: #fff;
+  background-image: url("frontend\public\images\products\background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: #111111;
 }
 
 main.container {
