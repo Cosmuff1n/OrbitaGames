@@ -74,8 +74,7 @@ export default function Contact() {
         <div className="panel">
           <h2 className="h4">Atención de demostración</h2>
           <p>
-            Este portal es un trabajo evaluativo y no representa una empresa
-            real ni un canal de contacto comercial.
+            Esto es solo una demo, no hay contactos de verdad
           </p>
         </div>
       </div>

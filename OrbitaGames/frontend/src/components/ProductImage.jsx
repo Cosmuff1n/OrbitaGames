@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const fallbackImage = "/images/products/placeholder.svg";
 
-// Unico componente visual: Catalog aporta la ruta; React muestra el archivo.
+// Unico componente visual: Catalog aporta la ruta; React muestra el archivo
 export default function ProductImage({ product, className = "" }) {
   const [imageFailed, setImageFailed] = useState(false);
   const requestedImage = product.imageUrl?.trim();

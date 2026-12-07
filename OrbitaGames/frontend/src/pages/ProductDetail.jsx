@@ -65,7 +65,7 @@ export default function ProductDetail() {
             </button>
           </div>
           <small className="text-secondary">
-            Compra de demostración. No se procesa dinero real.
+            Compra de demostración para un trabajo de la u, no es de a deveras xD
           </small>
         </div>
       </div>

@@ -6,7 +6,7 @@ export default function Blog() {
     <>
       <SectionTitle
         title="Blog"
-        subtitle="Consejos y artículos demostrativos relacionados con videojuegos."
+        subtitle="Descubre novedades, recomendaciones y consejos del mundo de los videojuegos."
       />
       <div className="row g-3">
         {seedArticles.map((articulo) => (
