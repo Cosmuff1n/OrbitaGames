@@ -2,7 +2,7 @@ body {
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.75),
             rgba(0, 0, 0, 0.75)),
-        url("/images/products/background.png");
+        url("/images/background.png");
 
     background-size: cover;
     background-position: center;
@@ -72,4 +72,11 @@ footer a {
   border-radius: 4px;
   vertical-align: middle;
   background: #292929;
+}
+
+.orbita-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
 }

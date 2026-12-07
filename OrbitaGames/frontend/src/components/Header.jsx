@@ -15,11 +15,13 @@ export default function Header() {
     <div className="App">
       <nav className="cr-navbar navbar px-3">
         <div className="container-fluid gap-2">
-          <Link to="/" className="navbar-brand">
-            <span className="logo" aria-hidden="true">
-              🎮
-            </span>{" "}
-            Órbita Games
+          <Link to="/" className="navbar-brand d-flex align-items-center gap-2">
+            <img
+              src="/images/logo.png"
+              alt="Órbita Games"
+              className="orbita-logo"
+            />
+            <span>Órbita Games</span>
           </Link>
           <div className="d-flex flex-wrap align-items-center gap-3">
             <NavLink className="nav-link" to="/" end>
