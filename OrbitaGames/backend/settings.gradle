@@ -1,0 +1,2 @@
+rootProject.name = 'orbita-games-backend'
+include 'catalog-service', 'orders-service', 'users-service', 'orbita-games-bff'

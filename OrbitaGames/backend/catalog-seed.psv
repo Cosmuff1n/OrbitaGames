@@ -1,0 +1,13 @@
+# name|description|category|tier|discount|featured|imageUrl|units
+Super Mario Odyssey|Aventura de plataformas en edición física.|Aventura|HIGH|0|true|/images/products/mario-odyssey.svg|3
+The Legend of Zelda: Breath of the Wild|Exploración y aventuras en mundo abierto.|Aventura|HIGH|0|true|/images/products/zelda-botw.svg|2
+Hollow Knight|Exploración y combate en un reino subterráneo.|Indie|LOW|10|true|/images/products/hollow-knight.svg|4
+Stardew Valley|Simulación de granja y vida rural.|Indie|LOW|0|false|/images/products/stardew-valley.svg|6
+Persona 5 Royal|Protagonizado por el sujeto que se parece a Charlie|RPG|MEDIUM|5|true|/images/products/persona-5-royal.svg|5
+NieR:Automata|Acción y narrativa de ciencia ficción.|Acción|MEDIUM|0|true|/images/products/nier-automata.svg|3
+Celeste|Plataformas de precisión.|Indie|LOW|0|false|/images/products/celeste.svg|7
+Hades|Combate dinámico inspirado en mitología.|Acción|MEDIUM|10|false|/images/products/hades.svg|6
+Fire Emblem: Three Houses|Estrategia táctica con historia y personajes.|Estrategia|HIGH|0|false|/images/products/fire-emblem-three-houses.svg|4
+Dragon Quest XI S|RPG clásico de aventuras.|RPG|MEDIUM|0|false|/images/products/dragon-quest-xi-s.svg|4
+Metroid Dread|Exploración de ciencia ficción y acción.|Aventura|HIGH|15|false|/images/products/metroid-dread.svg|3
+Octopath Traveler II|Ocho historias en un RPG de fantasía.|RPG|MEDIUM|0|false|/images/products/octopath-traveler-ii.svg|3

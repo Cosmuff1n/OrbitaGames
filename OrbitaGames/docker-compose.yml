@@ -1,0 +1,108 @@
+services:
+  catalog-service:
+    build:
+      context: .
+      dockerfile: deployment/ServiceDockerfile
+      args:
+        SERVICE_NAME: catalog-service
+    environment:
+      PORT: 8081
+      DATABASE_PATH: /data/catalog.db
+      INTERNAL_CATALOG_BFF_KEY: ${INTERNAL_CATALOG_BFF_KEY:?Clave requerida}
+      INTERNAL_CATALOG_ORDERS_KEY: ${INTERNAL_CATALOG_ORDERS_KEY:?Clave requerida}
+      RESERVATION_DURATION_SECONDS: ${RESERVATION_DURATION_SECONDS:-30}
+      CATALOG_LOW_PRICE: ${CATALOG_LOW_PRICE:-30000}
+      CATALOG_MEDIUM_PRICE: ${CATALOG_MEDIUM_PRICE:-50000}
+      CATALOG_HIGH_PRICE: ${CATALOG_HIGH_PRICE:-70000}
+    volumes:
+      - catalog-data:/data
+    networks: [internal]
+    restart: unless-stopped
+
+  orders-service:
+    build:
+      context: .
+      dockerfile: deployment/ServiceDockerfile
+      args:
+        SERVICE_NAME: orders-service
+    environment:
+      PORT: 8082
+      DATABASE_PATH: /data/orders.db
+      INTERNAL_ORDERS_BFF_KEY: ${INTERNAL_ORDERS_BFF_KEY:?Clave requerida}
+      INTERNAL_CATALOG_ORDERS_KEY: ${INTERNAL_CATALOG_ORDERS_KEY:?Clave requerida}
+      CATALOG_URL: http://catalog-service:8081
+      ORDER_RECONCILIATION_DELAY_MS: ${ORDER_RECONCILIATION_DELAY_MS:-15000}
+    volumes:
+      - orders-data:/data
+    networks: [internal]
+    depends_on: [catalog-service]
+    restart: unless-stopped
+
+  users-service:
+    build:
+      context: .
+      dockerfile: deployment/ServiceDockerfile
+      args:
+        SERVICE_NAME: users-service
+    environment:
+      PORT: 8083
+      DATABASE_PATH: /data/users.db
+      INTERNAL_USERS_BFF_KEY: ${INTERNAL_USERS_BFF_KEY:?Clave requerida}
+    volumes:
+      - users-data:/data
+    networks: [internal]
+    restart: unless-stopped
+
+  orbita-games-bff:
+    build:
+      context: .
+      dockerfile: deployment/ServiceDockerfile
+      args:
+        SERVICE_NAME: orbita-games-bff
+    environment:
+      PORT: 8080
+      CATALOG_URL: http://catalog-service:8081
+      ORDERS_URL: http://orders-service:8082
+      USERS_URL: http://users-service:8083
+      INTERNAL_CATALOG_BFF_KEY: ${INTERNAL_CATALOG_BFF_KEY:?Clave requerida}
+      INTERNAL_ORDERS_BFF_KEY: ${INTERNAL_ORDERS_BFF_KEY:?Clave requerida}
+      INTERNAL_USERS_BFF_KEY: ${INTERNAL_USERS_BFF_KEY:?Clave requerida}
+      COGNITO_ISSUER_URI: ${COGNITO_ISSUER_URI:?Emisor Cognito requerido}
+      COGNITO_APP_CLIENT_ID: ${COGNITO_APP_CLIENT_ID:?App Client requerido}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:?Origen frontend requerido}
+    networks: [internal]
+    depends_on: [catalog-service, orders-service, users-service]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: deployment/WebDockerfile
+      args:
+        VITE_COGNITO_AUTHORITY: ${VITE_COGNITO_AUTHORITY:?Authority requerido}
+        VITE_COGNITO_CLIENT_ID: ${VITE_COGNITO_CLIENT_ID:?Cliente requerido}
+        VITE_COGNITO_DOMAIN: ${VITE_COGNITO_DOMAIN:?Dominio requerido}
+        VITE_PUBLIC_ORIGIN: ${VITE_PUBLIC_ORIGIN:?Origen público requerido}
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Dominio requerido}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [internal]
+    depends_on: [orbita-games-bff]
+    restart: unless-stopped
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  catalog-data:
+  orders-data:
+  users-data:
+  caddy-data:
+  caddy-config:

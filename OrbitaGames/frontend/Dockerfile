@@ -1,0 +1,21 @@
+FROM node:22-alpine AS assets
+WORKDIR /app
+COPY frontend/package*.json ./
+RUN npm install --no-audit --no-fund
+COPY frontend/ ./
+ARG VITE_BFF_URL
+ARG VITE_COGNITO_AUTHORITY
+ARG VITE_COGNITO_CLIENT_ID
+ARG VITE_COGNITO_DOMAIN
+ARG VITE_PUBLIC_ORIGIN
+ENV VITE_BFF_URL=${VITE_BFF_URL} \
+    VITE_COGNITO_AUTHORITY=${VITE_COGNITO_AUTHORITY} \
+    VITE_COGNITO_CLIENT_ID=${VITE_COGNITO_CLIENT_ID} \
+    VITE_COGNITO_DOMAIN=${VITE_COGNITO_DOMAIN} \
+    VITE_PUBLIC_ORIGIN=${VITE_PUBLIC_ORIGIN}
+RUN npm run build
+
+FROM caddy:2.10-alpine
+COPY deployment/Caddyfile /etc/caddy/Caddyfile
+COPY --from=assets /app/dist /srv
+EXPOSE 80 443

@@ -1,1 +1,20 @@
-node_modules/
+# Secretos y datos persistentes
+.env
+.env.local
+**/.env
+**/.env.local
+**/local.properties
+**/*.db
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+!**/.env.example
+
+# Artefactos de compilación
+**/.gradle/
+**/build/
+**/node_modules/
+**/dist/
+**/coverage/
+**/.idea/
+**/.vscode/

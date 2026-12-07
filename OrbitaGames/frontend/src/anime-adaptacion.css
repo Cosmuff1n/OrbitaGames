@@ -1,0 +1,69 @@
+/* Ajustes mínimos para conectar Anime-Roll con productos sin imágenes externas. */
+body {
+  background: var(--cr-black);
+  color: #fff;
+}
+
+main.container {
+  min-height: 65vh;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.product-cover-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 5rem;
+  text-decoration: none;
+  background: #292929;
+}
+
+.anime-info a {
+  color: var(--cr-orange);
+  text-decoration: none;
+}
+
+.anime-card {
+  height: 100%;
+}
+
+.panel,
+.product-card {
+  color: #222;
+}
+
+.dropdown-menu .dropdown-item {
+  color: #f47521;
+}
+
+footer a {
+  color: var(--cr-orange);
+}
+.product-cover-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #292929;
+}
+.product-detail-cover {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #292929;
+}
+.product-thumb {
+  display: inline-block;
+  width: 40px;
+  height: 56px;
+  margin-right: 8px;
+  object-fit: cover;
+  border-radius: 4px;
+  vertical-align: middle;
+  background: #292929;
+}
