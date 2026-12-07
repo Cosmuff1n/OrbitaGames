@@ -1,0 +1,20 @@
+# Java y Gradle del mismo nivel previsto en el backend.
+FROM eclipse-temurin:26-jdk AS builder
+WORKDIR /workspace
+COPY backend/gradlew backend/gradlew.bat backend/settings.gradle backend/build.gradle ./
+COPY backend/gradle ./gradle
+COPY backend/catalog-service ./catalog-service
+COPY backend/orders-service ./orders-service
+COPY backend/users-service ./users-service
+COPY backend/orbita-games-bff ./orbita-games-bff
+RUN chmod +x gradlew
+ARG SERVICE_NAME
+RUN ./gradlew --no-daemon :${SERVICE_NAME}:bootJar
+RUN cp ${SERVICE_NAME}/build/libs/*.jar /workspace/service.jar
+
+FROM eclipse-temurin:26-jre
+WORKDIR /app
+RUN mkdir -p /data
+COPY --from=builder /workspace/service.jar /app/service.jar
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70.0"
+ENTRYPOINT ["java", "-jar", "/app/service.jar"]
