@@ -75,14 +75,7 @@ services:
     restart: unless-stopped
 
   web:
-    build:
-      context: .
-      dockerfile: deployment/WebDockerfile
-      args:
-        VITE_COGNITO_AUTHORITY: ${VITE_COGNITO_AUTHORITY:?Authority requerido}
-        VITE_COGNITO_CLIENT_ID: ${VITE_COGNITO_CLIENT_ID:?Cliente requerido}
-        VITE_COGNITO_DOMAIN: ${VITE_COGNITO_DOMAIN:?Dominio requerido}
-        VITE_PUBLIC_ORIGIN: ${VITE_PUBLIC_ORIGIN:?Origen público requerido}
+    image: caddy:2.10-alpine
     environment:
       SITE_DOMAIN: ${SITE_DOMAIN:?Dominio requerido}
     ports:
@@ -90,10 +83,12 @@ services:
       - "443:443"
       - "443:443/udp"
     volumes:
+      - ./deployment/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
       - caddy-config:/config
     networks: [internal]
-    depends_on: [orbita-games-bff]
+    depends_on:
+      - orbita-games-bff
     restart: unless-stopped
 
 networks:
