@@ -1,13 +1,15 @@
-body {
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.75),
-            rgba(0, 0, 0, 0.75)),
-        url("/images/background.png");
+@import url('https://fonts.googleapis.com/css2?family=Bangers&display=swap');
 
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
+body {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.75),
+      rgba(0, 0, 0, 0.75)),
+    url("/images/background.png");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 main.container {
@@ -47,6 +49,7 @@ main.container {
 footer a {
   color: var(--cr-orange);
 }
+
 .product-cover-image {
   display: block;
   width: 100%;
@@ -54,6 +57,7 @@ footer a {
   object-fit: cover;
   background: #292929;
 }
+
 .product-detail-cover {
   display: block;
   width: 100%;
@@ -63,6 +67,7 @@ footer a {
   border-radius: 12px;
   background: #292929;
 }
+
 .product-thumb {
   display: inline-block;
   width: 40px;
@@ -83,9 +88,9 @@ footer a {
 
 /* Nombre de la tienda */
 .cr-navbar .navbar-brand {
-    font-family: 'Bangers', cursive;
-    font-size: 50px;
-    
+  font-family: 'Bangers', cursive;
+  font-size: 50px;
+
 }
 
 .logo {
@@ -95,10 +100,10 @@ footer a {
 
 /* Menú de navegación */
 .cr-navbar .nav-link,
-.cr-navbar .btn ,
-.navbar-toggler{
-    font-family: "Trebuchet MS", sans-serif;
-    font-size: 20px;
+.cr-navbar .btn,
+.navbar-toggler {
+  font-family: "Trebuchet MS", sans-serif;
+  font-size: 20px;
 }
 
 .nav-link:hover,
